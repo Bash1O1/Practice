@@ -27,34 +27,35 @@ func newPair(count int, word string) Pair {
 
 func trimNonAlphaNumeric(s string) string {
 	return strings.TrimFunc(s, func(r rune) bool {
-		return !unicode.IsLetter(r) && !unicode.IsNumber(r)
+		return unicode.IsPunct(r)
 	})
 }
 
 func main() {
 	flag.Parse()
-	if *topn == 0 {
-		fmt.Println("Sorry n should be a positive integer!")
-		return
+	if *topn <= 0 {
+		fmt.Fprintln(os.Stderr, "error: n must be positive")
+		os.Exit(1)
 	}
 	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Println("Type your data Below")
 	wordsCount := make(map[string]int)
 	for scanner.Scan() {
 		text := scanner.Text()
 		text = strings.TrimSpace(text)
-		words := strings.Split(text, " ")
+		words := strings.Fields(text)
 		for _, word := range words {
 			word = strings.ToLower(word)
-			wordsCount[trimNonAlphaNumeric(word)] += 1
+			if trimNonAlphaNumeric(word) != "" {
+				wordsCount[trimNonAlphaNumeric(word)] += 1
+			}
+
 		}
 	}
 	if err := scanner.Err(); err != nil {
-		fmt.Printf("Got an error while reading: %e", err)
-		return
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
 	var listofWords []Pair
-	fmt.Println()
 	for word, count := range wordsCount {
 		listofWords = append(listofWords, newPair(count, word))
 	}
