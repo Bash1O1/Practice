@@ -54,8 +54,9 @@ func main() {
 		return
 	}
 	var listofWords []Pair
-	for key, value := range wordsCount {
-		listofWords = append(listofWords, newPair(value, key))
+	fmt.Println()
+	for word, count := range wordsCount {
+		listofWords = append(listofWords, newPair(count, word))
 	}
 	slices.SortFunc(listofWords, func(a, b Pair) int {
 		return cmp.Or(
