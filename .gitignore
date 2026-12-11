@@ -1,0 +1,6 @@
+# Built binaries
+wordfreq
+
+# OS / editor junk
+.DS_Store
+.vscode/
