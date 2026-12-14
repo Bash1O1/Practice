@@ -2,24 +2,18 @@ package main
 
 import (
 	"fmt"
-	"os"
 )
 
-func transpose(matrix [][]string) {
-	if err := validate(matrix); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
+func transpose(matrix [][]int) {
 	lencol := len(matrix)
 	if lencol == 0 {
-		fmt.Println("")
 		return
 	}
 	lenrow := len(matrix[0])
-	newMatrix := make([][]string, lenrow)
+	newMatrix := make([][]int, lenrow)
 
 	for i := range newMatrix {
-		newMatrix[i] = make([]string, lencol)
+		newMatrix[i] = make([]int, lencol)
 	}
 	for i := range lencol {
 		for j := range lenrow {
@@ -29,9 +23,9 @@ func transpose(matrix [][]string) {
 	for i := range lenrow {
 		for j := range lencol {
 			if j == 0 {
-				fmt.Printf("%s", newMatrix[i][j])
+				fmt.Printf("%d", newMatrix[i][j])
 			} else {
-				fmt.Printf(" %s", newMatrix[i][j])
+				fmt.Printf(" %d", newMatrix[i][j])
 			}
 
 		}

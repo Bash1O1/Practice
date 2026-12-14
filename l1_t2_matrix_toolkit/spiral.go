@@ -2,16 +2,10 @@ package main
 
 import (
 	"fmt"
-	"os"
 )
 
-func spiral(matrix [][]string) {
-	if err := validate(matrix); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
+func spiral(matrix [][]int) {
 	if len(matrix) == 0 {
-		fmt.Println("")
 		return
 	}
 	move := 0
@@ -24,9 +18,9 @@ func spiral(matrix [][]string) {
 	numTotal := len(matrix) * len(matrix[0])
 	for range numTotal {
 		if i == 0 && j == 0 {
-			fmt.Printf("%s", matrix[i][j])
+			fmt.Printf("%d", matrix[i][j])
 		} else {
-			fmt.Printf(" %s", matrix[i][j])
+			fmt.Printf(" %d", matrix[i][j])
 		}
 		switch move {
 		case 0:

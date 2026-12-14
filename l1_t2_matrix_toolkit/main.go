@@ -17,6 +17,8 @@ func main() {
 
 	var matrixA [][]string
 	var matrixB [][]string
+	var numsA [][]int
+	var numsB [][]int
 
 	matrix_count := -1
 	inbetween := true
@@ -44,27 +46,54 @@ func main() {
 			inbetween = true
 		}
 	}
+	if matrix_count == 0 {
+		err, matA := convert(matrixA)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		numsA = matA
+	}
+	if matrix_count == 1 {
+		err, matB := convert(matrixB)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		numsB = matB
+	}
+
 	switch *operation {
 	case "transpose":
 		if matrix_count > 0 {
-			fmt.Printf("Err: For transpose only one matrix is needed. You provided %d\n", matrix_count+1)
+			fmt.Fprintln(os.Stderr, fmt.Errorf("Err: For transpose only one matrix is needed. You provided %d\n", matrix_count+1))
 			os.Exit(1)
 		} else {
-			transpose(matrixA)
+			transpose(numsA)
 		}
 	case "spiral":
 		if matrix_count > 0 {
-			fmt.Printf("Err: For spiral only one matrix is needed. You provided %d\n", matrix_count+1)
+			fmt.Fprintln(os.Stderr, fmt.Errorf("Err: For spiral only one matrix is needed. You provided %d\n", matrix_count+1))
 			os.Exit(1)
 		} else {
-			spiral(matrixA)
+			spiral(numsA)
 		}
 	case "multiply":
 		if matrix_count != 1 {
 			fmt.Printf("Err: For multiplication two matrix is needed. You provided %d\n", matrix_count+1)
 			os.Exit(1)
 		} else {
-			multiply(matrixA, matrixB)
+			err, numsAB := multiply(numsA, numsB)
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			for i := range numsAB {
+				for j := range numsAB[0] {
+					fmt.Printf("%d ", numsAB[i][j])
+				}
+				fmt.Println()
+			}
 		}
 	default:
 		fmt.Fprintln(os.Stderr, errors.New("No operation is provided"))

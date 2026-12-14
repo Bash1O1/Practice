@@ -5,21 +5,25 @@ import (
 	"strconv"
 )
 
-func validate(matrix [][]string) error {
-	var lenRow int
-	for i, row := range matrix {
-		for _, value := range row {
-			if _, err := strconv.Atoi(value); err != nil {
-				return err
+func convert(matrix [][]string) (error, [][]int) {
+	if len(matrix) == 0 {
+		return nil, nil
+	}
+	nums := make([][]int, len(matrix))
+	for i := range matrix {
+		nums[i] = make([]int, len(matrix[i]))
+		for j := range matrix[i] {
+			val, err := strconv.Atoi(matrix[i][j])
+			if err != nil {
+				return err, nil
 			}
+			nums[i][j] = val
 		}
-		if i == 0 {
-			lenRow = len(row)
-		} else {
-			if lenRow != len(row) {
-				return errors.New("Size of rows are not equal")
+		if i > 0 {
+			if len(matrix[i]) != len(matrix[i-1]) {
+				return errors.New("Size of rows are not equal"), nil
 			}
 		}
 	}
-	return nil
+	return nil, nums
 }
