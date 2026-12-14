@@ -1,7 +1,9 @@
 package main
 
 import (
+	"errors"
 	"fmt"
+	"os"
 	"strconv"
 )
 
@@ -23,16 +25,20 @@ func convert(matrix [][]string) [][]int {
 }
 
 func multiply(matrixA, matrixB [][]string) {
-	err1 := validate(matrixA)
-	err2 := validate(matrixB)
-	if err1 != nil || err2 != nil {
-		fmt.Println("Matrix validation failed: input should be integer only")
+	if err := validate(matrixA); err != nil {
+		fmt.Fprintln(os.Stderr, fmt.Errorf("Matrix 1 validation failed: %w", err))
+		os.Exit(1)
+	}
+	if err := validate(matrixB); err != nil {
+		fmt.Fprintln(os.Stderr, fmt.Errorf("Matrix 2 validation failed: %w", err))
+		os.Exit(1)
 	}
 	numsA := convert(matrixA)
 	numsB := convert(matrixB)
 
 	if len(numsA[0]) != len(numsB) {
-		fmt.Println("Multiplication failed: the no. of rows of matrix A is not equal to no. of columns of matrix B")
+		fmt.Fprintln(os.Stderr, errors.New("Multiplication failed: the no. of rows of matrix A is not equal to no. of columns of matrix B"))
+		os.Exit(1)
 	}
 	numsAB := make([][]int, len(numsA))
 	for i := range numsAB {

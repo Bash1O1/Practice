@@ -10,7 +10,7 @@ func validate(matrix [][]string) error {
 	for i, row := range matrix {
 		for _, value := range row {
 			if _, err := strconv.Atoi(value); err != nil {
-				return errors.New("Only integer values are accepted as input")
+				return err
 			}
 		}
 		if i == 0 {
