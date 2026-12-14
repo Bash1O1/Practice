@@ -17,8 +17,6 @@ func main() {
 
 	var matrixA [][]string
 	var matrixB [][]string
-	var numsA [][]int
-	var numsB [][]int
 
 	matrix_count := -1
 	inbetween := true
@@ -46,21 +44,17 @@ func main() {
 			inbetween = true
 		}
 	}
-	if matrix_count == 0 {
-		err, matA := convert(matrixA)
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
-		numsA = matA
+
+	err, numsA := convert(matrixA)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
-	if matrix_count == 1 {
-		err, matB := convert(matrixB)
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
-		numsB = matB
+
+	err, numsB := convert(matrixB)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
 
 	switch *operation {
