@@ -10,6 +10,10 @@ func spiral(matrix [][]string) {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+	if len(matrix) == 0 {
+		fmt.Println("")
+		return
+	}
 	move := 0
 	rowl := 0
 	rowh := len(matrix) - 1
@@ -50,7 +54,7 @@ func spiral(matrix [][]string) {
 				i--
 			}
 		case 3:
-			if i < rowl {
+			if i > rowl {
 				i--
 			} else {
 				move = (move + 1) % 4

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -36,7 +37,7 @@ func main() {
 			case 1:
 				matrixB = append(matrixB, chars)
 			default:
-				fmt.Println("Err: More than two matrix are given as input")
+				fmt.Fprintln(os.Stderr, errors.New("More than two matrix are given as input"))
 				os.Exit(1)
 			}
 		} else {
@@ -66,7 +67,8 @@ func main() {
 			multiply(matrixA, matrixB)
 		}
 	default:
-		fmt.Println("No operation is provided")
+		fmt.Fprintln(os.Stderr, errors.New("No operation is provided"))
+		os.Exit(1)
 	}
 
 }
