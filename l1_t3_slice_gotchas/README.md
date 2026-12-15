@@ -24,7 +24,7 @@ I didn't encounter any such scenario yet, but I can explain a scenario where it 
 ```go
 slice1 := []int{2, 3, 4, 6}
 slice2 := slice1[2:4]
-slice3 := slice2[3:]
+slice3 := slice1[3:]
 ```
 
 If I do a modification in `slice3`, it will change the `slice2` element also.
