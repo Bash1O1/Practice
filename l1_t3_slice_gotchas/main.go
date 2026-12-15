@@ -7,11 +7,11 @@ import (
 
 func main() {
 	slice1 := []int{1, 2, 3, 4, 5, 6}
-	index1 := 3
+	index1 := 7
 	value := 45
 
 	slice2 := []int{1, 5, 8, 11, 21}
-	index2 := 1
+	index2 := -1
 
 	slice3 := []int{1, 2, 1, 1, 3, 2, 4}
 	resultSlice1, err1 := InsertAt(slice1, index1, value)
