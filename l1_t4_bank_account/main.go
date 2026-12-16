@@ -64,6 +64,11 @@ func main() {
 		fmt.Printf("Transfer Case: Invalid account | cannot transfer to an account that do not exist | balance before: %s after: %s\n",
 			displayPaise(basebalance), displayPaise(baseAccount.GetBalance()))
 	}
+	err = baseAccount.Transfer(baseAccount, 100)
+	if err != nil {
+		fmt.Printf("Transfer Case: same account | %v | balance before: %s after: %s\n", err,
+			displayPaise(basebalance), displayPaise(baseAccount.GetBalance()))
+	}
 	transferAccount, _ := bank.NewAccount("Julie", 200)
 	transferAmount := []bank.Paise{-25, 2000, 200}
 	transferbalance := transferAccount.GetBalance()

@@ -9,6 +9,7 @@ var ErrInsufficientBalance = errors.New("insuffiecient funds")
 var ErrInvalidAmount = errors.New("invalid ammount")
 var ErrInvalidAccount = errors.New("account do not exist")
 var ErrInvalidName = errors.New("account name cannot be empty")
+var ErrTransferWithinSameAccounts = errors.New("cannot transfer within same account")
 
 type Paise int
 
@@ -58,8 +59,8 @@ func (a *Account) Withdraw(amount Paise) error {
 func (a *Account) Transfer(b *Account, amount Paise) error {
 	if b == nil {
 		return fmt.Errorf("transfer of %c%0.2f from %s failed: %w", Rupee, float64(amount)/100, a.name, ErrInvalidAccount)
-	} else if a.name == b.name {
-		return errors.New("transfers can't happen within the same account")
+	} else if a == b {
+		return ErrTransferWithinSameAccounts
 	} else if amount <= 0 {
 		return fmt.Errorf("transfer %c%0.2f from %s to %s failed: %w", Rupee, float64(amount)/100, a.name, b.name, ErrInvalidAmount)
 	} else if a.balance < amount {
